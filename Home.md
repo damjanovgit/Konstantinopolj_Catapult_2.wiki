@@ -21,4 +21,89 @@
 ## DC-DC конвертор
 Јован 
 ## Корачни мотор
-Немања
+<p class=MsoNormal><span lang=BS-CYRL-BA style='mso-bidi-font-family:Calibri;
+mso-bidi-theme-font:minor-latin;mso-ansi-language:BS-CYRL-BA'>Модел корачног
+мотора који се користи је </span><strong><span style='font-family:"Calibri",sans-serif;
+mso-ascii-theme-font:minor-latin;mso-hansi-theme-font:minor-latin;mso-bidi-theme-font:
+minor-latin;color:#303030;background:white;font-weight:normal'>28-BYJ48</span></strong><strong><span
+lang=BS-CYRL-BA style='font-family:"Calibri",sans-serif;mso-ascii-theme-font:
+minor-latin;mso-hansi-theme-font:minor-latin;mso-bidi-theme-font:minor-latin;
+color:#303030;background:white;mso-ansi-language:BS-CYRL-BA;font-weight:normal'>.
+Карактеристике овог корачног мотора су сљедеће: <o:p></o:p></span></strong></p>
+
+<p class=MsoNormal><strong><span lang=BS-CYRL-BA style='font-family:"Calibri",sans-serif;
+mso-ascii-theme-font:minor-latin;mso-hansi-theme-font:minor-latin;mso-bidi-theme-font:
+minor-latin;color:#303030;background:white;mso-ansi-language:BS-CYRL-BA;
+font-weight:normal'>- Напон напајања: 12 </span></strong><strong><span
+style='font-family:"Calibri",sans-serif;mso-ascii-theme-font:minor-latin;
+mso-hansi-theme-font:minor-latin;mso-bidi-theme-font:minor-latin;color:#303030;
+background:white;font-weight:normal'>V<o:p></o:p></span></strong></p>
+
+<p class=MsoNormal><strong><span lang=BS-CYRL-BA style='font-family:"Calibri",sans-serif;
+mso-ascii-theme-font:minor-latin;mso-hansi-theme-font:minor-latin;mso-bidi-theme-font:
+minor-latin;color:#303030;background:white;mso-ansi-language:BS-CYRL-BA;
+font-weight:normal'>- Број корака да би направио пун круг износи 2048 или 4096
+полукорака<o:p></o:p></span></strong></p>
+
+<p class=MsoNormal><strong><span lang=BS-CYRL-BA style='font-family:"Calibri",sans-serif;
+mso-ascii-theme-font:minor-latin;mso-hansi-theme-font:minor-latin;mso-bidi-theme-font:
+minor-latin;color:#303030;background:white;mso-ansi-language:BS-CYRL-BA;
+font-weight:normal'>- Stride Angle: 5.625°/64<o:p></o:p></span></strong></p>
+
+<p class=MsoNormal><span lang=BS-CYRL-BA style='mso-bidi-font-family:Calibri;
+mso-bidi-theme-font:minor-latin;mso-ansi-language:BS-CYRL-BA'>- Отпорност 50 Ω<o:p></o:p></span></p>
+
+
+<br />
+<p align="center">
+<img width="414x627" alt="Шема корачног мотора" src="https://user-images.githubusercontent.com/59769533/209846965-09cbc0ab-56e6-4983-8cf3-edcc776dba40.png">
+<p align="center"> Слика 1 
+</p>
+<br />
+
+На слици 1 се види да овај корачни мотор има 5 улаза, од којих је 1 за напајање.
+Остали улази служе за намагнетисање индуктора и самим тим ротирање мотора.
+
+Жица | Корак   1 | Корак   2 | Корак   3 | Корак   4
+-- | -- | -- | -- | --
+Плава | 0 | 1 | 1 | 1
+Роза | 1 | 0 | 1 | 1
+Жута | 1 | 1 | 0 | 1
+Наранџаста | 1 | 1 | 1 | 0
+
+<p class=MsoNormal align=center style='text-align:center'><span
+lang=BS-CYRL-BA style='mso-ansi-language:BS-CYRL-BA'>Табела 1<o:p></o:p></span></p>
+
+На табели 1 је приказано како да се корачни мотор заротира за један корак (од укупних 2048), у смијеру казаљке на сату.
+
+Жица | Корак   1 | Корак   2 | Корак   3 | Корак   4 | Корак   5 | Корак   6 | Корак   7 | Корак   8
+-- | -- | -- | -- | -- | -- | -- | -- | --
+Плава | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 0
+Роза | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 1
+Жута | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 1
+Наранџаста | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0
+<p class=MsoNormal align=center style='text-align:center'><span
+lang=BS-CYRL-BA style='mso-ansi-language:BS-CYRL-BA'>Табела 2<o:p></o:p></span></p>
+
+На табели 2 су приказани полукораци.
+
+Корачни мотори вуку велику струју (240mA по жици која служи за намагнетисање индуктора при напајању од 12V) па се никада директно не
+спаја на микроконтролер. Уобичајено се корити коло ULN2003који представља струјни драјвер и преко њега се мотори спајају на микроконтролер.
+
+У нашем случају потребно је спојити 6 корачних мотора на микроконтролер. Поред ULN2003 кориштени су и леч кола (модел који је кориштен је SN74L575DR), како би корачни мотори остали у задатој позицији (односно, да би одговарајући индуктори остали намагнетисати и самим тим се позиција корачног мотора не би мијењала). Да би се спојили свих 6 корачних мотора на микроконтролер, било би потребно 35 слободних пинова на микроконтролеру. Кориштен је метод мултиплексирања да би се број пинова редуковао на 8 и уколико се жели управљати одговарајућим корачним мотором, одговарајуће леч коло се омогући. Одговарајуће леч коло се селектује помоћу декодера. Одговарајућа шема се налази у наставку.
+
+<br />
+<p align="center">
+<img alt="Леч кола и ULN2003" src="https://user-images.githubusercontent.com/59769533/209848905-ac011a2e-27b5-44fc-bbd9-0d65d7b9e120.png">
+<p align="center"> Слика 2: Леч кола и ULN2003 
+</p>
+<br />
+
+<br />
+<p align="center">
+<img width="414x627" alt="Декодер за селектовање леч кола" src="https://user-images.githubusercontent.com/59769533/209848988-4e9bc7a8-d48d-4dea-9f43-3b16e78e2746.png">
+<p align="center"> Слика 3: Декодер за селектовање леч кола
+</p>
+<br />
+
+
