@@ -12,4 +12,7 @@
 <br />
 <p align="center">
 <img width= 889x778 src= "https://user-images.githubusercontent.com/116280871/233217156-a070d4fd-410d-41ee-92fb-7c41334bb2ea.jpg">
+<p align="center"> Слика 1. Електрична шема реализована у програмском пакету KiCad
+</p>
+<br />
 
