@@ -10,6 +10,9 @@
 <br />
 <p align="center">
 <img width="614x627" src="https://user-images.githubusercontent.com/73527927/212898292-4d31f72d-3d67-403b-a762-fb0facf966d7.png">
+<p align="center"> Слика 1.
+</p>
+<br />
 
 
 # USB-FT232RL коло
@@ -23,6 +26,9 @@
 <br />
 <p align="center">
 <img width="814x727" src="https://user-images.githubusercontent.com/116280871/233207727-69ba4168-7409-4845-bfbe-631e1c9b7d6f.png">
+<p align="center"> Слика 2. USB-UART коло у шеми
+</p>
+<br />
 
 
 <p align="justify">Битно је напоменути да се приликом PCB дизајна мора водити рачуна како се рутирају пријемна и предајна линија, јер у пракси оне се реализују на основу упредених парица, зарад поништавања магнетних поља. Један од начина како да се рутирају TX i RX линије је приказан на наредној слици, а и ми смо у овом пројекту прибјегавали употреби оваквог рјешења:
@@ -32,6 +38,9 @@
 <p align="center">
 <img width="714x627" src="https://user-images.githubusercontent.com/73527927/212901817-13095ed0-f3c5-42b2-b5fa-f89b770a1f13.png">
 <br />
+<br />
+<p align="center"> Слика 3.
+</p>
 <br />
 
 
