@@ -10,7 +10,7 @@
 <br />
 <p align="center">
 <img width="614x627" src="https://user-images.githubusercontent.com/73527927/212898292-4d31f72d-3d67-403b-a762-fb0facf966d7.png">
-<p align="center"> Слика 1.
+<p align="center"> Слика 1. UART комуникација
 </p>
 <br />
 
@@ -39,7 +39,7 @@
 <img width="714x627" src="https://user-images.githubusercontent.com/73527927/212901817-13095ed0-f3c5-42b2-b5fa-f89b770a1f13.png">
 <br />
 <br />
-<p align="center"> Слика 3.
+<p align="center"> Слика 3. Рутирање предајне и пријемне  линије за UART
 </p>
 <br />
 
